@@ -70,7 +70,7 @@ jobs:
           MAX_RESIDENTIAL_PER_COUNTRY: '20'
           MAX_DATACENTER_PER_COUNTRY: '0'
           MAX_LATENCY_MS: '3200'
-          EDGE_HOSTS: '104.17.16.167:443,104.17.17.197:443,104.17.20.8:443,104.17.125.101:443,104.17.123.32:443,104.17.114.138:443,104.17.61.66:443,104.17.181.135:443'
+          EDGE_HOSTS: '104.17.16.167:443,104.17.17.197:443,104.17.20.8:443,104.17.125.101:443,104.17.123.32:443,104.17.114.138:443,104.17.61.66:443,104.17.181.135:443,saas.sin.fan:443,cf.0sm.com:443,www.cloudflare-cn.com:443,icook.tw:443,cf.877774.xyz:8443,saas.sin.fan:8443'
         run: python vpngate.py
 
       - name: Ensure GitHub Pages is enabled
