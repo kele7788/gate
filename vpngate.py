@@ -378,6 +378,7 @@ class Config:
     check_retries: int = 1
     edge_per_node: int = 3
     fast_latency_ms: int = 1500
+    max_latency_ms: int = 0
     edge_probe_timeout: float = 3.5
     probe_edges: bool = True
     merge_mirror: bool = True
@@ -426,6 +427,7 @@ class Config:
             check_retries=_env_int("CHECK_RETRIES", 1, minimum=0),
             edge_per_node=_env_int("EDGE_PER_NODE", 3, minimum=1),
             fast_latency_ms=_env_int("FAST_LATENCY_MS", 1500, minimum=0),
+            max_latency_ms=_env_int("MAX_LATENCY_MS", 0, minimum=0),
             edge_probe_timeout=_env_float("EDGE_PROBE_TIMEOUT", 3.5, minimum=0.5),
             probe_edges=_env_bool("PROBE_EDGES", True),
             merge_mirror=_env_bool("MERGE_MIRROR", True),
@@ -1210,6 +1212,8 @@ def build_nodes_text(data: dict[str, Any], edge_hosts: list[str], cfg: Config) -
             else others[: cfg.max_datacenter_per_country]
         )
         chosen = res_picked + other_picked
+        if cfg.max_latency_ms:
+            chosen = [n for n in chosen if (n.get('latency_ms') or 0) <= cfg.max_latency_ms]
         counters = {"residential": 0, "datacenter": 0, "unknown": 0}
         for node in chosen:
             link = f"sstp://vpn:vpn@{node['host']}:{node['port']}"
